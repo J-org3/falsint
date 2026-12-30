@@ -2,13 +2,33 @@
 
 # Falsint
 
+![CLI v0.2.0](https://img.shields.io/badge/CLI-v0.2.0-e93439)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)
+[![MIT license](https://img.shields.io/badge/license-MIT-374151)](LICENSE)
+
 **Which OSINT findings need a second look?**
 
-Falsint reviews saved Sherlock and Maigret exports offline. It flags conflicting observations, groups repeated URLs and links historical findings to corrections merged by each project. Every observation points back to its input record.
+Falsint reviews saved **Sherlock** and **Maigret** exports. It flags conflicting results, groups repeated URLs and links findings to fixes merged by each project. You can trace every observation back to its original record.
 
-Python 3.10+ · Zero runtime dependencies · MIT · CLI v0.1.0
+The review runs offline. Falsint reads local files and a bundled catalog of 50 documented corrections. It never contacts the sites in your exports and requires no API keys or third-party Python packages.
 
-## Try it in 30 seconds
+## Interactive console
+
+Open a terminal in the folder containing `pyproject.toml` and run the following command.
+
+```console
+python -m falsint
+```
+
+On Windows you can also use `py -3 -m falsint`. With the portable archive use `python falsint.pyz`. Once installed, the command is simply `falsint`.
+
+![Falsint interactive console showing the demo review queue](docs/console.png)
+
+At the `falsint >` prompt, type `demo`, then `show F0001`. Both tools reported the same URL. Compare their correction dates with the capture date to see why one result needs a closer look.
+
+Type `help` for available commands and `exit` to quit. The [console guide](docs/console.md) covers multi-file audits, keyboard controls and export options.
+
+## Run a single command
 
 If you downloaded the standalone Python archive, run `python falsint.pyz demo`. Replace `python -m falsint` with `python falsint.pyz` in the examples below.
 
@@ -19,9 +39,14 @@ python -m falsint demo
 python -m falsint demo --all
 ```
 
-The demo uses seven synthetic observations and reserved `.example` URLs. It should produce five groups, four of which need review. The first example shows why timing matters. Two tools reported the same URL on November 1, 2026. One project had already merged a correction for that site. The other merged one later. Both observations survive in the audit so a reviewer can check them separately.
+The demo uses seven synthetic observations and reserved `.example` URLs. You should see this summary.
 
-For an installable command, use a virtual environment and install this local project with `python -m pip install .`. Building from source needs setuptools 68 or newer. If you have the wheel, install it offline with `python -m pip install --no-index falsint-0.1.0-py3-none-any.whl`. Then run `falsint demo`.
+```text
+7 records    5 groups    2 repeated URL rows    Review queue  4
+conflict 1    inconclusive 1    review 2    unlisted 1
+```
+
+For an installable command, use a virtual environment and install this local project with `python -m pip install .`. Building from source needs setuptools 68 or newer. If you have the wheel, install it offline with `python -m pip install --no-index falsint-0.2.0-py3-none-any.whl`. Then run `falsint demo`.
 
 ## Review a saved case
 
@@ -84,6 +109,8 @@ A supplied catalog replaces the built-in snapshot for that run. No automatic upd
 
 Falsint never visits a target URL. It omits usernames, target URLs, filenames and extracted profile metadata from successful audit output. Site labels, status values, source positions and public advisory links remain. Review these fields before sharing, especially if labels or custom notes contain sensitive text. Keep original exports private.
 
-Run the test suite from the source directory with `python -m unittest discover -s tests`. The timing matrix covers each catalog entry with earlier, same-day, later and unknown capture dates. These synthetic tests check the software's behavior. They do not measure real-world accuracy.
+Run the test suite from the source directory with `python -m unittest discover -s tests`. The [GitHub Actions workflow](.github/workflows/tests.yml) runs the tests and the synthetic demo on Linux, Windows and macOS.
+
+The tests cover each catalog entry with earlier, same-day, later and unknown capture dates. These synthetic tests check the software's behavior. They do not measure real-world accuracy.
 
 See [LICENSE](LICENSE) for the MIT terms. Falsint is independent of the upstream projects.
