@@ -1,3 +1,5 @@
+![Falsint — Question Every Finding.](assets/banner.png)
+
 # Falsint
 
 **Which OSINT findings need a second look?**
