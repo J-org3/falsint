@@ -3,23 +3,25 @@
 import argparse
 import csv
 import json
-from datetime import date
 from pathlib import Path
 import sys
 
 from . import __version__
-from .audit import Catalog, DATA, audit, parse_date
-from .output import export, render
-from .readers import parse
+from .audit import Catalog, parse_date
+from .output import render
+from .session import review, save, show_catalog
 
 
 def arguments(argv):
     parser = argparse.ArgumentParser(
         prog="falsint", description="Review saved Sherlock and Maigret exports offline.",
-        epilog="Start with 'falsint demo'. Use 'falsint audit --help' for import options.",
+        epilog="Run 'falsint' in a terminal to start the interactive console. Use 'falsint audit --help' for import options.",
     )
     parser.add_argument("--version", action="version", version=f"Falsint {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
+    console = commands.add_parser("console", help="open the interactive console")
+    console.add_argument("--no-color", action="store_true", help="use plain ASCII")
+    console.add_argument("--catalog", type=Path, metavar="FILE", help="use a local catalog CSV")
     review = commands.add_parser("audit", help="review existing local exports")
     review.add_argument("inputs", nargs="+", type=Path, help="CSV, JSON, NDJSON or JSONL paths")
     review.add_argument("--captured-on", type=parse_date, metavar="YYYY-MM-DD",
@@ -36,18 +38,11 @@ def arguments(argv):
         action.add_argument("--json", action="store_true", help="print full JSON instead of text")
         action.add_argument("--fail-on-review", action="store_true",
                             help="return 1 if any group requires review")
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv and sys.stdin.isatty() and sys.stdout.isatty():
+        argv = ["console"]
     return parser.parse_args(argv)
-
-
-def read_inputs(paths):
-    for number, path in enumerate(paths, 1):
-        try:
-            if isinstance(path, Path) and not path.is_file():
-                raise ValueError("expected an existing local file")
-            text = path.read_text(encoding="utf-8-sig")
-            yield from parse(text, Path(path.name).suffix, f"S{number}")
-        except (ValueError, csv.Error, OSError) as exc:
-            raise ValueError(f"S{number} ({path.name!r}): {exc}") from exc
 
 
 def main(argv=None):
@@ -55,27 +50,19 @@ def main(argv=None):
     try:
         custom = getattr(args, "catalog", None)
         catalog = Catalog(custom.read_bytes() if custom else None)
+        if args.command == "console":
+            from .console import Console
+
+            return Console(catalog, args.no_color).loop()
         if args.command == "catalog":
-            print(f"Falsint catalog  /  {sum(catalog.counts.values())} entries")
-            for tool, count in sorted(catalog.counts.items()):
-                print(f"{tool:<12} {count}")
-            print(f"SHA-256  {catalog.digest}")
-            if args.all:
-                for (tool, site), entries in sorted(catalog.by_site.items()):
-                    for entry in entries:
-                        print(tool, site, entry["merged_on"], entry["reference"], entry["note"])
+            show_catalog(catalog, args.all)
             return 0
         if args.command == "demo":
-            paths = [DATA.joinpath("demo.csv"), DATA.joinpath("demo.ndjson")]
-            captured = date(2026, 11, 1)
+            report = review(catalog, [], demo=True)
         else:
-            paths, captured = args.inputs, args.captured_on
-        report = audit(read_inputs(paths), catalog, captured)
-        report["demo"] = args.command == "demo"
+            report = review(catalog, args.inputs, args.captured_on)
         if args.output:
-            content = export(report, args.output.suffix.lower())
-            with args.output.open("x", encoding="utf-8", newline="") as stream:
-                stream.write(content)
+            save(report, args.output)
         if args.json:
             print(json.dumps(report, indent=2))
         else:

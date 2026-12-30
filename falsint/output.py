@@ -7,6 +7,24 @@ import json
 from .audit import REVIEW
 
 
+def finding_lines(item):
+    rows = item["observations"]
+    lines = []
+    labels = ", ".join(dict.fromkeys(row["site"] for row in rows))
+    lines.extend(["", f"{item['id']}  {item['state'].upper():<12}  {labels}"])
+    lines.extend(f"  {reason}" for reason in item["reasons"])
+    for row in rows:
+        lines.append(f"  {row['source']}:{row['record']}  {row['tool']}  "
+                     f"{row['outcome']}  HTTP {row['http_status'] or 'unknown'}")
+        for ref in row["advisories"]:
+            timing = {"unknown": "capture date unknown", "same_day": "same day as capture"}.get(
+                ref["timing"], ref["timing"].replace("_", " ")
+            )
+            lines.extend([f"    {ref['note']}", f"    {ref['reference']}  "
+                          f"({ref['merged_on']}, {timing})"])
+    return lines
+
+
 def render(report, show_all=False):
     totals = report["summary"]
     def count(key, noun):
@@ -26,18 +44,7 @@ def render(report, show_all=False):
         rows = item["observations"]
         if not show_all and item["state"] not in REVIEW and len(rows) == 1:
             continue
-        labels = ", ".join(dict.fromkeys(row["site"] for row in rows))
-        lines.extend(["", f"{item['id']}  {item['state'].upper():<12}  {labels}"])
-        lines.extend(f"  {reason}" for reason in item["reasons"])
-        for row in rows:
-            lines.append(f"  {row['source']}:{row['record']}  {row['tool']}  "
-                         f"{row['outcome']}  HTTP {row['http_status'] or 'unknown'}")
-            for ref in row["advisories"]:
-                timing = {"unknown": "capture date unknown", "same_day": "same day as capture"}.get(
-                    ref["timing"], ref["timing"].replace("_", " ")
-                )
-                lines.extend([f"    {ref['note']}", f"    {ref['reference']}  "
-                              f"({ref['merged_on']}, {timing})"])
+        lines.extend(finding_lines(item))
     if not totals["records"]:
         lines.append("No observations in the input.")
     if not show_all and any(item["state"] not in REVIEW and len(item["observations"]) == 1
