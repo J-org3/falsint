@@ -1,0 +1,3 @@
+username,name,url_main,url_user,exists,http_status,error_reason
+case-alpha,Example Forum,https://forum.example,https://forum.example/u/case-alpha,Unknown,0,Timeout
+case-alpha,Example Shop,https://shop.example,https://shop.example/u/case-alpha,Available,404,

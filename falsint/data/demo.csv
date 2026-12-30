@@ -1,0 +1,5 @@
+username,name,url_main,url_user,exists,http_status,response_time_s
+case-alpha,Instapaper,https://news.example,https://news.example/u/case-alpha,Claimed,200,0.2
+case-alpha,YouTube,https://video.example,https://video.example/u/case-alpha,Available,200,0.4
+case-alpha,Example Forum,https://forum.example,https://forum.example/u/case-alpha,Unknown,403,0.1
+case-alpha,Example Books,https://books.example,https://books.example/u/case-alpha,Claimed,200,0.4

@@ -1,0 +1,12 @@
+{
+  "Instapaper": {
+    "url_user": "https://news.example/u/case-alpha",
+    "http_status": 200,
+    "status": {"username": "case-alpha", "site_name": "Instapaper", "status": "Claimed"}
+  },
+  "OpenSea": {
+    "url_user": "https://market.example/u/case-alpha",
+    "http_status": 200,
+    "status": {"username": "case-alpha", "site_name": "OpenSea", "status": "Claimed"}
+  }
+}

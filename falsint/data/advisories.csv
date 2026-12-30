@@ -1,0 +1,51 @@
+tool,site,merged_on,pr,note
+sherlock,SlideShare,2026-12-22,3317,Upstream corrected false positives for this site.
+sherlock,Velog,2026-12-21,3337,Upstream corrected false positives for this site.
+sherlock,Wikipedia,2026-12-20,3263,Upstream corrected false positives for this site.
+sherlock,omg.lol,2026-12-20,3233,Invalid addresses could be reported as matches.
+sherlock,GaiaOnline,2026-12-20,3228,A challenge page could be mistaken for evidence.
+sherlock,YouTube,2026-12-20,3222,A consent page could be mistaken for evidence.
+sherlock,PCGamer,2026-12-20,3220,A challenge page could be mistaken for evidence.
+sherlock,HackerNews,2026-12-20,3192,Upstream corrected false positives for this site.
+sherlock,Vero,2026-12-20,3177,Upstream corrected false positives for this site.
+sherlock,BoardGameGeek,2026-12-20,3154,Invalid names could be reported as matches.
+sherlock,ColourLovers,2026-12-20,3133,Upstream corrected false positives for this site.
+sherlock,Instapaper,2026-12-20,3081,Upstream corrected false positives for this site.
+sherlock,AllMyLinks,2026-12-20,3021,Upstream corrected false positives for this site.
+sherlock,DailyKos,2026-12-20,3017,Upstream corrected false positives for this site.
+sherlock,ArtStation,2026-05-05,2929,Upstream corrected false positives across several sites.
+sherlock,Cracked Forum,2026-05-05,2919,Upstream corrected false positives for this forum.
+sherlock,Minecraft,2025-10-29,2737,Long names could be reported as matches.
+sherlock,Topcoder,2025-10-19,2670,Upstream corrected false positives for this site.
+sherlock,HackerEarth,2025-10-13,2668,Upstream corrected false positives for this site.
+sherlock,Kaskus,2025-10-10,2638,Upstream corrected false positives for this site.
+sherlock,BabyRu,2025-10-11,2606,Upstream corrected false positives for this site.
+sherlock,Threads,2025-10-04,2589,Upstream corrected false positives for this site.
+sherlock,CyberDefenders,2025-10-04,2587,Upstream corrected false positives for this site.
+sherlock,Roblox,2025-10-04,2584,Upstream corrected false positives for this site.
+sherlock,Apple Discussions,2025-10-03,2570,Upstream corrected false positives for this site.
+maigret,ChaturBate,2026-12-06,3629,A generic page could lead to an unsupported match and sensitive tags.
+maigret,Discord,2026-11-28,3513,Upstream corrected false positives for this site.
+maigret,Tweakers,2026-11-23,3485,Upstream corrected false positives for this site.
+maigret,mau,2026-11-23,3474,Upstream corrected false positives for this site.
+maigret,OpenSea,2026-11-13,3371,A generic page could be mistaken for evidence.
+maigret,Radioscanner,2026-11-11,3339,Upstream corrected false positives for this site.
+maigret,FilmWeb,2026-11-06,3321,A page change affected the reliability of past matches.
+maigret,officiating,2026-10-29,3304,A forum migration affected the reliability of past matches.
+maigret,FL.ru,2026-10-22,3263,Upstream corrected false positives for this site.
+maigret,Planetaexcel,2026-10-10,3209,Upstream corrected false positives for this site.
+maigret,Xing,2026-10-04,3175,Upstream corrected false positives for this site.
+maigret,Pychess,2026-10-04,3100,Upstream corrected false positives for this site.
+maigret,Southklad,2026-09-20,3135,Upstream disabled this source after false positives.
+maigret,Comedy,2026-09-20,3133,Upstream disabled this source after false positives.
+maigret,WikimapiaSearch,2026-09-20,3131,Upstream disabled this source after false positives.
+maigret,Jigidi,2026-09-20,3128,Upstream disabled this source after false positives.
+maigret,social.tchncs.de,2026-09-09,3111,Upstream corrected false positives for this site.
+maigret,ForumJizni,2026-08-25,2991,Upstream disabled this source after false positives.
+maigret,Instapaper,2026-08-10,2937,Upstream corrected false positives for this site.
+maigret,ReverbNation,2026-08-12,2929,Upstream corrected false positives for this site.
+maigret,omg.lol,2026-08-02,2922,Upstream corrected false positives for this site.
+maigret,PulmonaryHypertensionNews,2026-08-02,2917,Upstream disabled this source after false positives.
+maigret,HackerNews,2026-06-18,2780,Upstream corrected false positives across several sites.
+maigret,SoundCloud,2026-03-24,2355,Upstream corrected false positives for this site.
+maigret,MirTesen,2026-03-24,2350,Upstream disabled this source after false positives.

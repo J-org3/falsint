@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "falsint"
+version = "0.1.0"
+description = "Offline review of historical OSINT exports from Sherlock and Maigret"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = {file = "LICENSE"}
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Utilities",
+]
+
+[project.scripts]
+falsint = "falsint.cli:main"
+
+[tool.setuptools]
+packages = ["falsint"]
+
+[tool.setuptools.package-data]
+falsint = ["data/*.csv", "data/*.ndjson"]

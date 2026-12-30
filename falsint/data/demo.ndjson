@@ -1,0 +1,3 @@
+{"sitename":"Instapaper","url_user":"https://news.example/u/case-alpha","http_status":200,"status":{"status":"Claimed","username":"case-alpha","site_name":"Instapaper"}}
+{"sitename":"YouTube","url_user":"https://video.example/u/case-alpha","http_status":200,"status":{"status":"Claimed","username":"case-alpha","site_name":"YouTube"}}
+{"sitename":"OpenSea","url_user":"https://market.example/u/case-alpha","http_status":200,"status":{"status":"Claimed","username":"case-alpha","site_name":"OpenSea"}}
